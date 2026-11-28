@@ -33,10 +33,10 @@
 <main>
 <!-- ===== 1. 합격 분전반 (책 Part 1 목표 점수표) ===== -->
 <section id="score">
-  <div class="box rule">필기 합격 조건: <b>모든 과목 40점 이상 + 평균 60점 이상 (총점 300점 이상)</b><br>과목 5개는 분기 회로, 합격은 메인 투입입니다. 40점 미만 과목은 트립(과락)입니다. 1문제는 5점입니다.</div>
+  <div class="rule"><b>합격 = 모든 과목 40점 이상 + 총점 300점 이상</b><span>40점 미만 = 트립(과락) · 메인 투입 = 합격 · 1문제 = 5점</span></div>
 
   <div class="panel" aria-live="polite">
-    <div class="samplenote" id="samplenote" hidden><span>아래는 <b>예시 기록</b>입니다. 내 점수를 처음 저장하면 사라집니다.</span><span class="sbtns"><a class="btn primary" href="#sform">내 점수 넣기</a><button type="button" class="btn" id="clearsample">예시 지우기</button></span></div>
+    <div class="samplenote" id="samplenote" hidden><span><b>예시 기록</b>입니다</span><span class="sbtns"><a class="btn primary" href="#sform">내 점수 넣기</a><button type="button" class="btn" id="clearsample">예시 지우기</button></span></div>
     <div class="ph"><span id="plabel"></span><span id="pstreak"></span></div>
     <div class="mainrow">
       <div class="big" id="mainb"><span class="tape">메인</span><span class="sl"><span class="lv"></span></span><span class="led"></span></div>
@@ -48,7 +48,7 @@
 
   <form class="box" id="sform" novalidate>
     <h2 class="bh">점수 기록하기</h2>
-    <p class="muted" style="margin:0">기출이나 모의고사를 풀 때마다 5점 단위로 넣으세요. 다 넣으면 위 분전반에 바로 보입니다.</p>
+    <p class="muted" style="margin:0">5점 단위로 넣으세요.</p>
     <div class="f2">
       <label>날짜<input type="date" id="fdate"></label>
       <label>기록 이름<input type="text" id="fname" placeholder="2024년 1회 기출" maxlength="40"></label>
@@ -60,13 +60,12 @@
 
   <details class="box fold">
     <summary>내 목표 점수</summary>
-    <p class="muted" style="margin:0">목표 칸 합이 <b>300을 넘게</b> 잡으세요. 딱 300으로 잡으면 실수 한 번에 떨어집니다. 분전반 차단기 아래에 목표가 같이 보입니다.</p>
+    <p class="muted" style="margin:0">합이 <b>300을 넘게</b> 잡으세요.</p>
     <div class="f5" id="gscores"></div>
     <p class="gsum" id="gsum"></p>
   </details>
   <div class="box">
-    <h2 class="bh">과목별 점수 그래프</h2>
-    <p class="muted" style="margin:0">검은 선은 평균, 파란 선은 고른 과목, 점선은 합격선 60입니다.</p>
+    <h2 class="bh">과목별 점수 그래프<span class="muted" id="chartn"></span></h2>
     <div class="chips" id="schips"></div>
     <div class="fig"><svg id="chart" role="img" aria-label="기록별 과목 점수와 평균 추이"></svg></div>
   </div>
@@ -79,7 +78,7 @@
 
   <details class="box fold">
     <summary>기록 백업 (폰 바꿀 때)</summary>
-    <p class="muted" style="margin:0">기록은 이 폰에만 저장됩니다. 폰을 바꾸거나 브라우저 기록을 지우기 전에 내보내 두세요.</p>
+    <p class="muted" style="margin:0">기록은 이 폰에만 있습니다. 폰을 바꾸기 전에 내보내세요.</p>
     <div class="btns" style="margin:10px 0"><button type="button" class="btn line" id="exp">파일로 내보내기</button><button type="button" class="btn line" id="copy">코드 복사</button><label class="btn line" for="impFile">파일 불러오기</label><input type="file" id="impFile" accept=".json,.txt,application/json" hidden></div>
     <textarea id="io" rows="3" aria-label="백업 코드" placeholder="복사한 백업 코드를 여기에 붙여 넣고 불러오기를 누르세요."></textarea>
     <div class="btns" style="margin-top:8px"><button type="button" class="btn line" id="imp">붙여 넣은 코드 불러오기</button></div>
@@ -92,13 +91,12 @@
   <div class="box">
     <div class="dday" id="dday"></div>
     <label class="field">필기 시험일 <input type="date" id="examDate"></label>
-    <p class="muted" style="margin:8px 0 0">필기 시험일을 12주차로 놓고 주차를 셉니다. 시험 날짜는 해마다 다르니 큐넷 시행 일정을 확인하세요. 직장인은 하루 순공 3시간 기준입니다.</p>
+    <p class="muted" style="margin:8px 0 0">시험일이 12주차입니다. 날짜는 큐넷 시행 일정에서 확인하세요.</p>
     <div class="bar"><i id="planBar" style="width:0"></i></div>
     <p class="muted" id="planCount" style="margin:4px 0 0"></p>
   </div>
   <div class="box" id="prac">
     <h2 style="margin:0; font-size:16px">필기 합격 뒤 실기 일정</h2>
-    <p class="muted" style="margin:2px 0 0">날짜는 해마다 다릅니다. 큐넷 시행 일정에서 확인해 넣으세요.</p>
     <label class="field"><span>필기 합격 발표일</span><input type="date" data-k="pass"></label>
     <label class="field"><span>실기 원서접수 시작</span><input type="date" data-k="apply"></label>
     <label class="field"><span>실기 시험일</span><input type="date" data-k="prac"></label>
@@ -284,7 +282,7 @@ function renderPanel() {
   const f = readForm(), L = recs().at(-1); let sc = null, label = '기록 없음';
   if (f.full) { sc = f.vals; label = '입력 중인 점수 미리보기'; } else if (L) { sc = L.sc; label = (isSample() ? '예시 기록 · ' : '최근 기록 · ') + L.name; }
   $('#plabel').textContent = label;
-  const n = streak(); $('#pstreak').textContent = n ? `주간 정기점검 ${n}주 연속` : '이번 주 점검 전';
+  const n = streak(); $('#pstreak').textContent = n ? `주간 정기점검 ${n}주 연속` : '';
   $('#branches').innerHTML = SUBJ.map((_, i) => brk(i, sc ? sc[i] : null)).join('');
   if (!sc) { $('#mainb').className = 'big trip'; $('#mtext').textContent = '첫 점수를 기록하세요'; $('#msub').textContent = '과목별 점수를 넣으면 분전반이 켜집니다'; return; }
   const c = calc(sc); $('#mainb').className = 'big ' + (c.pass ? 'on' : 'trip');
@@ -300,23 +298,22 @@ function memo() {
   } else if (c.trips.length) {
     let best = c.trips[0], bk = 0;
     c.trips.forEach(i => { let k = 0; for (let j = R.length - 1; j >= 0 && R[j].sc[i] < 40; j--) k++; if (k > bk) { bk = k; best = i; } });
-    m = `회로 ${best + 1}(${SUBJ[best]}) ${bk > 1 ? bk + '회 연속 ' : ''}트립. ${Math.ceil((40 - L.sc[best]) / 5)}문제만 더 맞히면 복구됩니다. 이번 주 1순위입니다.`;
+    m = `${SUBJ[best]} ${bk > 1 ? bk + '회 연속 ' : ''}트립. ${Math.ceil((40 - L.sc[best]) / 5)}문제 더 맞히면 복구됩니다.`;
   } else {
     const lo = L.sc.indexOf(Math.min(...L.sc));
-    m = `모든 회로 ON. 메인 투입까지 ${c.need}문제 남았습니다. 점수가 가장 낮은 ${SUBJ[lo]}부터 올려 보세요.`;
+    m = `모든 회로 ON. ${SUBJ[lo]}부터 올려 보세요.`;
   }
-  if (R.length > 1) { const d = calc(R.at(-2).sc).need - c.need; if (d > 0) m += ` 지난 기록보다 ${d}문제 가까워졌습니다.`; else if (d < 0) m += ` 지난 기록보다 ${-d}문제 멀어졌습니다.`; }
   return m;
 }
 let logAll = false;
 function renderLog() {
-  const R = recs().reverse(), show = logAll ? R : R.slice(0, 5);
-  $('#log').innerHTML = (isSample() ? '<p class="muted" style="margin:0 0 6px">예시 기록입니다. 내 점수를 저장하면 사라집니다.</p>' : '') + (!R.length ? '<p class="muted">아직 기록이 없습니다.</p>' : show.map(r => {
+  const R = recs().reverse(), show = logAll ? R : R.slice(0, 3);
+  $('#log').innerHTML = (!R.length ? '<p class="muted">아직 기록이 없습니다.</p>' : show.map(r => {
     const c = calc(r.sc);
     return `<div class="lrow"><div class="lh"><b>${esc(r.name)}</b><span class="muted num">${esc(r.date.replace(/-/g, '.'))}</span></div>
       <div class="lsc">${r.sc.map((v, i) => `<span class="${v < 40 ? 'low' : ''}"><small>${SHORT[i]}</small><span class="num">${v}</span></span>`).join('')}</div>
       <div class="lf"><span>평균 <span class="num">${r1(c.avg)}</span> · ${c.pass ? '메인 투입' : `남은 <span class="num">${c.need}</span>문제`}</span>${isSample() ? '' : `<button type="button" class="btn danger del" data-id="${esc(r.id)}">삭제</button>`}</div></div>`;
-  }).join('') + (R.length > 5 ? `<button type="button" class="btn line more" id="logMore">${logAll ? '최근 5개만 보기' : `전체 ${R.length}개 보기`}</button>` : ''));
+  }).join('') + (R.length > 3 ? `<button type="button" class="btn line more" id="logMore">${logAll ? '최근 3개만 보기' : `전체 ${R.length}개 보기`}</button>` : ''));
 }
 function renderChips() {
   const L = recs().at(-1); if (sel === null) sel = L ? L.sc.indexOf(Math.min(...L.sc)) : 0;
@@ -332,25 +329,25 @@ function renderGoal() {
 }
 const svg = $('#chart');
 function draw() {
-  const R = recs(), W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const all = recs(), R = all.slice(-10), W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  $('#chartn').textContent = all.length > 10 ? ' · 최근 10개' : '';
   if (!R.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">기록이 생기면 그래프가 그려집니다</text>`; return; }
   const m = { l: 30, r: 62, t: 12, b: 26 }, iw = W - m.l - m.r, ih = H - m.t - m.b, n = R.length;
   const X = i => m.l + (n === 1 ? iw / 2 : iw * i / (n - 1)), Y = v => m.t + ih * (1 - v / 100);
   const pl = (vals, c, w) => `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" points="${vals.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`;
   let g = `<rect x="${m.l}" y="${Y(40)}" width="${iw}" height="${Y(0) - Y(40)}" fill="var(--bad-soft)"/>`;
-  [0, 20, 40, 60, 80, 100].forEach(v => { g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
-  g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(40)}" y2="${Y(40)}" stroke="var(--bad)" stroke-width="1.5"/><line x1="${m.l}" x2="${m.l + iw}" y1="${Y(60)}" y2="${Y(60)}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  [0, 20, 40, 60, 80, 100].forEach(v => { g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>` + ([0, 40, 60, 100].includes(v) ? `<text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>` : ''); });
+  g += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(40)}" y2="${Y(40)}" stroke="var(--bad)" stroke-width="1"/><line x1="${m.l}" x2="${m.l + iw}" y1="${Y(60)}" y2="${Y(60)}" stroke="var(--on)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   const step = Math.ceil(n / Math.max(1, Math.floor(iw / 44)));
-  R.forEach((r, i) => { if (i % step && i !== n - 1) return; g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${md(r.date)}</text>`; });
-  SUBJ.forEach((_, k) => { if (k !== sel) g += pl(R.map(r => r.sc[k]), 'var(--g3)', 1.5); });
+  R.forEach((r, i) => { if (i !== n - 1 && (i % step || n - 1 - i < step)) return; g += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${md(r.date)}</text>`; });
   const av = R.map(r => calc(r.sc).avg), sv = R.map(r => r.sc[sel]);
-  g += pl(av, 'var(--ink)', 3) + pl(sv, 'var(--sel)', 3);
-  sv.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${v < 40 ? 'var(--bad)' : 'var(--sel)'}"/>`; });
-  av.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="var(--ink)"/>`; });
+  g += pl(av, 'var(--ink)', 2) + pl(sv, 'var(--sel)', 3.5);
+  sv.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="5" fill="${v < 40 ? 'var(--bad)' : 'var(--sel)'}" stroke="var(--card)" stroke-width="2"/>`; });
+  av.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="2.5" fill="var(--ink)"/>`; });
   let ya = Y(av.at(-1)) + 4, ys = Y(sv.at(-1)) + 4; if (Math.abs(ya - ys) < 16) { if (ya < ys) { ya -= 8; ys += 8; } else { ya += 8; ys -= 8; } }
   const ex = X(n - 1) + 8;
   g += `<text x="${ex}" y="${ya}" class="k">평균 ${r1(av.at(-1))}</text><text x="${ex}" y="${ys}" class="s">${SHORT[sel]} ${sv.at(-1)}</text>`;
-  g += `<text x="${m.l + iw / 2}" y="${Y(0) - 8}" text-anchor="middle" class="r">과락 구역</text>`;
+  g += `<text x="${m.l + iw / 2}" y="${Y(0) - 8}" text-anchor="middle" class="r">과락</text><text x="${m.l + 4}" y="${Y(60) - 6}" class="o">합격선</text>`;
   svg.innerHTML = g;
 }
 new ResizeObserver(draw).observe(svg);
